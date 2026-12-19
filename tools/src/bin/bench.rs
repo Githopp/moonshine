@@ -561,7 +561,7 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
 
 	// One set of Vulkan objects for every run, as in the server: matrix runs
 	// would otherwise reload the Vulkan driver for each run.
-	let gpu = GpuContext::new();
+	let gpu = GpuContext::new(None);
 	if args.matrix {
 		run_matrix(&args, &gpu).await
 	} else {

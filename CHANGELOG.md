@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Send the DualSense's accelerometer in the right units.
 - Follow the client's touch-down and touch-up events on a gamepad touchpad, so a light touch is no longer lost.
+- Create the encoder's Vulkan device on the GPU the compositor renders on. On a machine with two GPUs, such as a discrete GPU next to an iGPU that Vulkan lists first, the encoder took the other GPU, could not import the compositor's frames (`ERROR_INVALID_DRM_FORMAT_MODIFIER_PLANE_LAYOUT_EXT`), and the stream had audio but no video.
 
 ## [v0.22.0] - 07-12-2026
 

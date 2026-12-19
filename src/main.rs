@@ -75,7 +75,7 @@ async fn run() -> Result<(), ()> {
 
 	// The Vulkan objects every session and health check shares, so the Vulkan
 	// driver stays loaded for the whole process (see `moonshine::gpu`).
-	let gpu = GpuContext::new();
+	let gpu = GpuContext::new(config.compositor.gpu.clone());
 
 	// Standalone healthcheck subcommand — run checks and exit.
 	if let Some(Command::Healthcheck) = args.command {
